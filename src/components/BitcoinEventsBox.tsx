@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Calendar, MapPin } from 'lucide-react';
 
+// "Next Bitcoin Event" box. Reads approved Bitcoin events from the Prospera.Place backend (Supabase,
+// public read-only key: safe to be in the code) and shows one: the nearest dated event, or sometimes a
+// recurring one. Every third hour it shows the Bitcoin Vibe Camp promo instead (VIBE_CAMP_PROMO).
+// There is nothing to edit here for a normal update: add the event on https://prospera.place.
 interface PlaceEvent {
   id: string;
   name: string;

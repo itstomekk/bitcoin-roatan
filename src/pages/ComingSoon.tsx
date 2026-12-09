@@ -1,3 +1,11 @@
+// The one page of the site (route "/"). Top to bottom:
+//   1. background video + gradient + floating bitcoin symbols (fixed layers)
+//   2. hero: logo, tagline, "Coming Soon" badge (click it to open the marketplace links)
+//   3. marketplace links (from `marketplaceLinks` below)
+//   4. email signup (POST /api/subscribe, stored in D1)
+//   5. featured event card, next-event box
+//   6. island map (#island-map, lazy-loaded) and the WhatsApp button
+// Design and editing rules: AGENTS.md.
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -9,6 +17,8 @@ import { BitcoinEventsBox } from '@/components/BitcoinEventsBox';
 import { FeaturedEventBlock } from '@/components/FeaturedEventBlock';
 import { LazyIslandMap } from '@/components/LazyIslandMap';
 
+// Local Bitcoin links shown in the hero. Add or edit entries here; keep the same four fields.
+// `desc` is one short plain sentence. Check the URL opens before you commit.
 const marketplaceLinks = [
   { name: 'Bitcoin Arena', desc: "The island's biggest gym — Bitcoin powered", url: 'https://maps.app.goo.gl/fupJRJCYShQ378Yr9', emoji: '🥊' },
   { name: 'Bitcoin District', desc: 'Bitcoin ecosystem within Próspera', url: 'https://thebitcoindistrict.com', emoji: '🏘️' },
@@ -61,7 +71,7 @@ const ComingSoon = () => {
   return (
     <div className="fixed inset-0 overflow-y-auto no-scrollbar">
       <Seo page="home" />
-      {/* Fixed background */}
+      {/* Fixed background: muted, looping YouTube video (id 94d0F-z7WNY) under a dark gradient */}
       <div className="fixed inset-0 z-0">
         <iframe
           src="https://www.youtube.com/embed/94d0F-z7WNY?autoplay=1&mute=1&loop=1&playlist=94d0F-z7WNY&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&disablekb=1&fs=0&iv_load_policy=3"

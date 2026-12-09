@@ -8,11 +8,11 @@
 
 Where to spend it, where to get it, and who to ask. In English and Spanish. ⚡
 
-[🌐 bitcoinroatan.info](https://bitcoinroatan.info) · [🗺️ The map](https://bitcoinroatan.info/use) · [🤔 Why Bitcoin](https://bitcoinroatan.info/why) · [📅 What's Up](https://bitcoinroatan.info/whatsup) · [💬 WhatsApp group](https://chat.whatsapp.com/FQ9Uu5WR6VOGgh5sPaSuFK)
+[🌐 bitcoinroatan.info](https://bitcoinroatan.info) · [🗺️ The map](https://bitcoinroatan.info/#island-map) · [💬 WhatsApp group](https://chat.whatsapp.com/FQ9Uu5WR6VOGgh5sPaSuFK)
 
 <br>
 
-<a href="https://bitcoinroatan.info/use"><img src=".github/readme/use.jpg" alt="The Use page of bitcoinroatan.info: fast start steps, filters and a map of places that accept Bitcoin on Roatán" width="820"></a>
+<a href="https://bitcoinroatan.info/#island-map"><img src=".github/readme/map.jpg" alt="The island map on bitcoinroatan.info: search, filters, a list of nearby places and clustered pins for 93 places that accept Bitcoin on Roatán" width="820"></a>
 
 </div>
 
@@ -28,30 +28,28 @@ This repository is the code of the site. If you are just visiting: **[open the g
 
 ## 🚦 Status
 
-**Live** at [bitcoinroatan.info](https://bitcoinroatan.info) (served from Cloudflare since 2026-10-26). The guide pages (Why, Use, What's Up, About) and the merchant map work today. The front page is still a "Coming soon" teaser with an email sign-up. At the last check the map listed 91 places.
+**Live** at [bitcoinroatan.info](https://bitcoinroatan.info) (served from Cloudflare since 2026-10-26). The site is one page for now: a "Coming soon" hero with local Bitcoin links, an email sign-up, an events box and the merchant map. The separate guide pages (Why, Use, What's Up, About) were removed on 2026-11-01 and their old links redirect to the front page. At the last check the map listed 93 places.
 
 ## 🧭 What is on the site
 
-- 🗺️ **Use.** A map of shops, restaurants, hotels and services that accept Bitcoin, with search and filters. Also Bitcoin ATMs, places to get Bitcoin, and a getting-started checklist for wallets (Lightning wallets such as Blink, Muun and Phoenix).
-- 🤔 **Why.** Why Bitcoin matters on the island.
-- 📅 **What's Up.** Events, community channels and links.
-- ℹ️ **About.** The project and its partners.
-- 🌎 **English and Spanish.** One click to switch.
+- 🗺️ **The island map.** Shops, restaurants, hotels and services that accept Bitcoin, with search, category filters and a list of what is near the centre of the map.
+- 🔗 **Local links.** Click the "Coming Soon" badge for local Bitcoin projects and places: Bitcoin District, AmityAge, BTCMap, Blink and more.
+- 📅 **Events.** A featured event card and the next Bitcoin event from the community calendar.
+- ✉️ **Email sign-up.** Get a note when the full guide is ready.
 
 ## 🔗 Where the data comes from
 
 - 🗺️ **Merchants:** [BTCMap](https://btcmap.org/map), a community map of Bitcoin-accepting places built on [OpenStreetMap](https://www.openstreetmap.org). The site keeps a copy of every Roatán place and pulls BTCMap changes automatically.
 - 📅 **Events:** a community events calendar, shown on the What's Up page.
-- 🏧 **ATMs, guides and texts:** written by hand in this repository, in English and Spanish.
+- 🔗 **Local links and the featured event:** written by hand in this repository (`src/pages/ComingSoon.tsx`, `src/components/FeaturedEventBlock.tsx`).
 
 ## 🙌 How to help
 
 - 📍 **A place is missing, closed or wrong on the map?** [Add or fix it on BTCMap](https://btcmap.org/add-location) and the site picks the change up. That is the best fix for merchants.
-- ✍️ **A guide text, ATM detail or link is wrong?** [Open an issue](https://github.com/itstomekk/bitcoin-roatan/issues) or send a pull request. These corrections are the most useful.
-- 🌎 **Better Spanish?** Translation fixes are welcome. The texts live in `src/contexts/LanguageContext.tsx`.
+- ✍️ **A text, link or event on the page is wrong?** [Open an issue](https://github.com/itstomekk/bitcoin-roatan/issues) or send a pull request. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. These corrections are the most useful.
 - 💬 **Live on the island or visiting?** Join the [community WhatsApp group](https://chat.whatsapp.com/FQ9Uu5WR6VOGgh5sPaSuFK) and say hi.
 
-Build, API and deploy notes are in [DEVELOPMENT.md](DEVELOPMENT.md).
+Build, API and deploy notes are in [DEVELOPMENT.md](DEVELOPMENT.md). Rules for changing the code (design, images, SEO, what not to touch) are in [AGENTS.md](AGENTS.md).
 
 ## 🤝 Related links
 
@@ -74,9 +72,9 @@ Build, API and deploy notes are in [DEVELOPMENT.md](DEVELOPMENT.md).
 
 🌐 **[Abrir la guía](https://bitcoinroatan.info)** (cambia a ES arriba a la derecha)
 
-**Estado:** en línea. Las páginas de la guía y el mapa de comercios funcionan; la página de inicio sigue siendo un aviso de "Próximamente" con registro de correo.
+**Estado:** en línea. Por ahora el sitio es una sola página: aviso de "Próximamente", enlaces locales, registro de correo, eventos y el mapa de comercios. El sitio está solo en inglés.
 
-**Cómo ayudar:** agrega o corrige comercios en [BTCMap](https://btcmap.org/add-location); si un texto, un cajero o un enlace está mal, [abre un issue](https://github.com/itstomekk/bitcoin-roatan/issues) o manda un pull request; y si estás en la isla, únete al [grupo de WhatsApp](https://chat.whatsapp.com/FQ9Uu5WR6VOGgh5sPaSuFK).
+**Cómo ayudar:** agrega o corrige comercios en [BTCMap](https://btcmap.org/add-location); si un texto, un cajero o un enlace está mal, [abre un issue](https://github.com/itstomekk/bitcoin-roatan/issues) o manda un pull request (lee [CONTRIBUTING.md](CONTRIBUTING.md)); y si estás en la isla, únete al [grupo de WhatsApp](https://chat.whatsapp.com/FQ9Uu5WR6VOGgh5sPaSuFK).
 
 </details>
 

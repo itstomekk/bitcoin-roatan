@@ -4,7 +4,8 @@
 
 @layer base {
   :root {
-    /* Centralized Theme Colors - update src/data/themes.ts to change */
+    /* LEGACY tokens from the old multi-page guide (teal/yellow/navy). The current landing page
+       does not use them: it writes its orange palette inline, e.g. hsl(25,95%,55%). See AGENTS.md. */
     --theme-teal: 172 58% 39%;
     --theme-teal-light: 172 45% 55%;
     --theme-yellow: 43 89% 63%;

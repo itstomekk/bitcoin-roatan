@@ -1,6 +1,7 @@
 # Development notes
 
-Technical notes for Bitcoin Roatán. The welcoming overview is in [README.md](README.md).
+Technical notes for Bitcoin Roatán. The welcoming overview is in [README.md](README.md). **Rules for
+changing the code (workflow, design, images, SEO, what not to touch) are in [AGENTS.md](AGENTS.md).**
 
 ## Where the data comes from
 
@@ -8,8 +9,8 @@ Technical notes for Bitcoin Roatán. The welcoming overview is in [README.md](RE
   built on [OpenStreetMap](https://www.openstreetmap.org). The site keeps a copy of every Roatán
   place and pulls BTCMap changes automatically. To add or fix a place,
   [edit it on BTCMap](https://btcmap.org/add-location) and the site picks the change up.
-- **Events**: the events listing on [Prospera.Place](https://prospera.place) (see "Known external dependency" below).
-- **ATMs, guides and texts**: `src/data/` and `src/contexts/LanguageContext.tsx` (EN + ES).
+- **Events**: the events listing on [Prospera.Place](https://prospera.place) (see "Known external dependency" below), plus one hand-written featured event in `src/components/FeaturedEventBlock.tsx`.
+- **Local links and page text**: written by hand in `src/pages/ComingSoon.tsx`. The site is one page (`/`), English only.
 
 ## How it works
 
@@ -19,7 +20,7 @@ Browser ──> Cloudflare Pages ──> static site (Vite + React, built to dis
                                        └── /api/sync-btcmap ──> BTCMap API
 ```
 
-- **Frontend**: Vite, React, TypeScript, Tailwind, shadcn/ui, Leaflet for the map.
+- **Frontend**: Vite, React, TypeScript, Tailwind, shadcn/ui, Leaflet for the map. Entry: `src/main.tsx` -> `App.tsx` -> `AnimatedRoutes.tsx` -> `pages/ComingSoon.tsx`.
 - **Backend**: three small [Pages Functions](https://developers.cloudflare.com/pages/functions/)
   in `functions/api/`, with shared code in `server/lib.ts`.
 - **Database**: [Cloudflare D1](https://developers.cloudflare.com/d1/). The schema is in
@@ -50,7 +51,7 @@ npx tsc -p functions/tsconfig.json                     # typecheck the API
 
 ## Deploy (maintainers)
 
-Every push or merge to `main` deploys automatically through GitHub Actions
+Every merge to `main` (and a weekly rebuild) deploys automatically through GitHub Actions
 (`.github/workflows/deploy.yml`). The Cloudflare credentials are stored as repository secrets.
 
 To deploy by hand, put `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in your environment
@@ -71,10 +72,10 @@ npx --yes wrangler@4 d1 execute bitcoin-roatan --remote --json --command "select
 
 ## SEO and link previews
 
-- Titles, descriptions and paths for every route live in `src/data/seoPages.json`. `src/components/Seo.tsx` reads it for the live page, and `scripts/prerender.mjs` (runs after `vite build`) writes the same tags into static HTML: `dist/why.html`, `dist/use.html`, and so on. Crawlers that do not run JavaScript, such as link-preview bots, therefore see the right tags on each route.
+- Titles, descriptions and paths for every route live in `src/data/seoPages.json` (today only `/`). `src/components/Seo.tsx` reads it for the live page, and `scripts/prerender.mjs` (runs after `vite build`) writes the same tags into the static `dist/index.html` (one `<route>.html` per extra route). Crawlers that do not run JavaScript, such as link-preview bots, therefore see the right tags.
 - The script also writes `dist/sitemap.xml` (lastmod = build date) and `dist/404.html`. With a `404.html`, Cloudflare Pages returns a real 404 for unknown URLs instead of serving the app with 200.
 - To add a page: add the route in `AnimatedRoutes.tsx`, an entry in `seoPages.json`, and `<Seo page="key" />` in the page.
-- Share image: `public/og-image.png`, 1200x630. When you replace it, bump `?v=` in `site.image` in `seoPages.json` so link previews refetch it.
+- Share image: `public/og-image.jpg`, 1200x630. When you replace it, bump `?v=` in `site.image` in `seoPages.json` so link previews refetch it.
 
 ## Known external dependency
 
@@ -84,5 +85,7 @@ API once Prospera.Place moves too.
 
 ## Contributing
 
-Issues and pull requests are welcome. Corrections to guide text, ATMs or links are the most
+Issues and pull requests are welcome. Corrections to page text, events or links are the most
 useful. To change a merchant listing, edit it on [BTCMap](https://btcmap.org) instead.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the pull-request flow and [AGENTS.md](AGENTS.md) for the rules.
+`main` is protected: changes land through a reviewed pull request.

@@ -1,3 +1,6 @@
+// LEGACY: EN/ES strings from the old multi-page site. The site is English only now and has no
+// language switcher, so `language` is always 'en'. Only FeaturedEventBlock reads it. Do not add
+// new text here: put English copy straight into the component. See AGENTS.md.
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 
 type Language = 'en' | 'es';
