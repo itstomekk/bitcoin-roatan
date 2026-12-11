@@ -1,5 +1,4 @@
 import { Calendar, MapPin, ExternalLink } from 'lucide-react';
-import { useLanguage } from '@/contexts/LanguageContext';
 
 // One-off featured event. Hides itself once `endsAt` has passed, so no cleanup deploy is needed.
 const EVENT = {
@@ -24,29 +23,11 @@ const EVENT = {
     map: 'Map',
     hosts: 'Bitcoin District · Bitcoin Roatán · AmityAge Academy',
   },
-  es: {
-    label: 'Evento destacado',
-    title: 'Día del Whitepaper de Bitcoin 📜',
-    when: 'Sábado 31 de octubre · 2–6 PM',
-    where: "Cargo's Dockside, French Harbour",
-    intro:
-      'El whitepaper de Bitcoin cumple 18 años. Ven a leerlo con nosotros y que te lo expliquen: es uno de los documentos más importantes de nuestro tiempo, y no es tan difícil de entender.',
-    items: [
-      '🍔 Almuerzo, cerveza, alitas y más',
-      '📜 Explicación del whitepaper',
-      '🛠️ Novedades de Bitcoin (de)Center, Roatán Bitcoin Bar Poker, Bitcoin District y Builders Node',
-      '🤝 Networking',
-    ],
-    rsvp: 'Confirma en Satlantis',
-    map: 'Mapa',
-    hosts: 'Bitcoin District · Bitcoin Roatán · AmityAge Academy',
-  },
 };
 
 export function FeaturedEventBlock({ className = '' }: { className?: string }) {
-  const { language } = useLanguage();
   if (Date.now() > Date.parse(EVENT.endsAt)) return null;
-  const c = language === 'es' ? EVENT.es : EVENT.en;
+  const c = EVENT.en;
 
   return (
     <article
