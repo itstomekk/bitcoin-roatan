@@ -17,8 +17,7 @@ export default {
         outfit: ["-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "Noto Sans", "sans-serif"],
         sans: ["-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "Noto Sans", "sans-serif"],
       },
-      // shadcn/ui tokens come from index.css. `sun`, `teal`, `navy`, `sand`, `coral` are LEGACY colors
-      // of the old guide pages; the current page uses inline orange hsl(25,...) values instead.
+      // shadcn/ui tokens come from index.css.
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -63,14 +62,6 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
-        sun: "hsl(var(--sun-yellow))",
-        teal: {
-          DEFAULT: "hsl(var(--teal-ocean))",
-          light: "hsl(var(--teal-light))",
-        },
-        navy: "hsl(var(--deep-navy))",
-        sand: "hsl(var(--sand-cream))",
-        coral: "hsl(var(--coral-accent))",
       },
       borderRadius: {
         lg: "var(--radius)",

@@ -42,8 +42,7 @@ npx tsc -p functions/tsconfig.json   # only when you changed functions/ or serve
 the map and events is safe. **Do not submit the "Notify Me" form**, not even with a test email:
 it writes to the real subscriber list and sends Tomek a notification. Judge that form by eye only.
 
-Known lint errors (3, all old and in generated or config files): `src/components/ui/command.tsx`,
-`src/components/ui/textarea.tsx`, `tailwind.config.ts`. Do not add new ones.
+Known lint error (1, old): the `require()` in `tailwind.config.ts`. Do not add new ones.
 
 ## Where things are
 
@@ -80,8 +79,8 @@ already exist in `ComingSoon.tsx` instead of inventing new ones.
 - **Emoji** are part of the style in tiles and chips. One per tile, at the start.
 - **Mobile first.** Most visitors are on phones. Check 390 px width before desktop. Tap targets at
   least 44 px. Nothing may scroll sideways.
-- Use the existing shadcn components in `src/components/ui/` (Button, Input, toast). Do not edit those
-  files by hand; they are generated.
+- Use the shadcn components in `src/components/ui/` (Button, Input, toast, tooltip, sonner). Do not edit
+  those files by hand. Need another one? Add it with `npx shadcn@latest add <name>`.
 - Animations: keep them subtle. Respect existing ones; do not add autoplay sound or heavy effects.
 
 ## Images
@@ -145,23 +144,17 @@ HTML (`scripts/prerender.mjs`), and `src/components/Seo.tsx` uses it on the live
 - Keep content (texts, links, lists) at the top of the file as plain arrays or objects, separate from markup,
   like `marketplaceLinks`. Do not bury copy inside deeply nested JSX.
 - Small files and small functions. If a component passes about 300 lines, say so in the PR before adding more.
-- Do not delete "legacy" code in a content PR. Do not build on it either (next section).
+- Remove dead code only in its own PR, never mixed with a content change.
 
-## Known leftovers from the old multi-page site (do not extend)
+## History worth knowing
 
-The site used to have pages `/why`, `/use`, `/whatsup`, `/about`. They were removed on 2026-11-01. These
-parts remain and are mostly unused:
+The site used to have pages `/why`, `/use`, `/whatsup`, `/about`, a language switcher (EN/ES) and a teal
+color theme. The pages were removed on 2026-11-01 and the leftover code (language context, theme
+colors and CSS, unused shadcn components and npm packages) in a cleanup PR. Two things remain on purpose:
 
-- `src/contexts/LanguageContext.tsx`: old English and Spanish strings. Only `FeaturedEventBlock` reads the
-  language, and there is no language switcher, so it is always English. Do not add new strings here.
-- `src/App.css`: not imported anywhere.
-- `src/index.css`: the teal, yellow and navy theme tokens, `.theme-*`, `.quick-box`, `.section-header` and
-  `.bitcoin-pattern` classes belong to the old pages. The current page uses the orange `hsl(25,...)` values directly.
-- `src/components/ui/`: 49 generated shadcn files, about 12 are used.
 - `src/components/PageContainer.tsx` and `PageTransition.tsx`: used by the 404 page only.
-- `public/placeholder.svg`: unused.
-
-Cleaning these up is welcome as its own PR ("remove dead code"), never mixed with a content change.
+- Git history keeps everything that was removed. Restore from the commit before `cleanup/remove-dead-code`
+  if you ever need an old page or component.
 
 ## Before you open the PR
 
