@@ -191,6 +191,18 @@ const ComingSoon = () => {
         >
           🗺️ Browse Bitcoin places on the island ↓
         </a>
+
+        {/* Official X account. data-goatcounter-click counts outbound clicks in GoatCounter. */}
+        <a
+          href="https://x.com/BitcoinRoatan"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-goatcounter-click="out-x-bitcoinroatan"
+          data-goatcounter-title="Click: X @BitcoinRoatan"
+          className="mt-1 inline-block py-3 text-sm text-[hsl(25,95%,70%)] hover:text-white transition-colors"
+        >
+          📣 Follow @BitcoinRoatan on X
+        </a>
       </div>
 
       <div id="island-map">
