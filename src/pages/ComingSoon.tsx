@@ -20,7 +20,7 @@ import { LazyIslandMap } from '@/components/LazyIslandMap';
 // Local Bitcoin links shown in the hero. Add or edit entries here; keep the same four fields.
 // `desc` is one short plain sentence. Check the URL opens before you commit.
 const marketplaceLinks = [
-  { name: 'Bitcoin Arena', desc: "The island's biggest gym — Bitcoin powered", url: 'https://maps.app.goo.gl/fupJRJCYShQ378Yr9', emoji: '🥊' },
+  { name: 'Bitcoin Arena', desc: "The island's biggest gym — Bitcoin powered", url: 'https://thebitcoindistrict.com/bitcoinarena/', emoji: '🥊' },
   { name: 'Bitcoin District', desc: 'Bitcoin ecosystem within Próspera', url: 'https://thebitcoindistrict.com', emoji: '🏘️' },
   { name: 'BTCMap', desc: 'Find businesses that accept Bitcoin on the island', url: 'https://btcmap.org/map#12/16.34156/-86.41727', emoji: '🗺️' },
   { name: 'AmityAge', desc: 'Mining company doing education through Bitcoin Center', url: 'https://www.amityage.com/bitcoin-center-roatan', emoji: '⛏️' },
