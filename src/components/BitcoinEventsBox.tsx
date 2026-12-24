@@ -4,7 +4,7 @@ import { Calendar, MapPin } from 'lucide-react';
 // "Next Bitcoin Event" box. Reads approved Bitcoin events from the public Prospera.Place listings API (no key)
 // and shows one: the nearest dated event, or sometimes a
 // recurring one. Every third hour it shows the Bitcoin Vibe Camp promo instead (VIBE_CAMP_PROMO).
-// There is nothing to edit here for a normal update: add the event on https://prospera.place.
+// There is nothing to edit here for a normal update: add the event on Prospera.Place (PLACE_API below).
 interface PlaceEvent {
   id: string;
   name: string;
@@ -20,8 +20,8 @@ interface PlaceEvent {
   tags: string[] | null;
 }
 
-// Prospera.Place moved from Lovable to Cloudflare Pages. Change to https://prospera.place when its
-// domain moves to the new site.
+// Prospera.Place moved from Lovable to Cloudflare Pages and runs on its pages.dev address while the prospera.place
+// domain is not renewed. If the domain comes back, change this one line (API calls and the fallback link use it).
 const PLACE_API = 'https://prospera-place.pages.dev';
 const FIELDS = 'id,name,short_description,location,event_date,event_time,event_host,website,cta_link,is_recurring,recurring_pattern,tags';
 
@@ -111,7 +111,7 @@ export function BitcoinEventsBox() {
 
   if (loading || !event) return null;
 
-  const link = event.cta_link || event.website || 'https://prospera.place';
+  const link = event.cta_link || event.website || PLACE_API;
   const when = formatWhen(event);
 
   return (
