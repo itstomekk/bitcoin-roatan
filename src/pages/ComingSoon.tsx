@@ -29,7 +29,7 @@ const marketplaceLinks = [
   { name: 'Roatan Bitcoin Bar Poker', desc: 'Regular satoshi Texas Holdem — community and tournaments', url: 'https://www.rbbp.fun/', emoji: '🃏' },
   { name: 'Blink', desc: 'Custodial lightning wallet — your easiest entry to Bitcoin transactions', url: 'https://blink.sv', emoji: '⚡' },
   { name: 'Bitcoin Review Raffle', desc: 'Win BTC by improving merchants\' map', url: 'https://bitcoinreviewsraffle.com/', emoji: '🎟️' },
-  { name: '.Place', desc: 'The digital agora for the island. Post & discuss useful notes.', url: 'https://prospera.place', emoji: '📌' },
+  { name: '.Place', desc: 'The digital agora for the island. Post & discuss useful notes.', url: 'https://prospera-place.pages.dev', emoji: '📌' },
   { name: 'Blazar Makerspace', desc: 'Community laboratory in Duna, Crawfish Rock. Bitcoin mined and accepted.', url: 'https://blazar.lat/', emoji: '🔬' },
 ];
 
