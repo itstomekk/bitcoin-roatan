@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Calendar, MapPin } from 'lucide-react';
 
-// "Next Bitcoin Event" box. Reads approved Bitcoin events from the Prospera.Place backend (Supabase,
-// public read-only key: safe to be in the code) and shows one: the nearest dated event, or sometimes a
+// "Next Bitcoin Event" box. Reads approved Bitcoin events from the public Prospera.Place listings API (no key)
+// and shows one: the nearest dated event, or sometimes a
 // recurring one. Every third hour it shows the Bitcoin Vibe Camp promo instead (VIBE_CAMP_PROMO).
 // There is nothing to edit here for a normal update: add the event on https://prospera.place.
 interface PlaceEvent {
@@ -20,9 +20,10 @@ interface PlaceEvent {
   tags: string[] | null;
 }
 
-const SUPABASE_URL = 'https://cwhrvvqpkmqcdkpyqktv.supabase.co';
-const ANON_KEY =
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN3aHJ2dnFwa21xY2RrcHlxa3R2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njc4MTIyMjQsImV4cCI6MjA4MzM4ODIyNH0.RdaKCttN8Iep-dMUAbr3VlZJP_h7ZUzFKjoz98e_-dc';
+// Prospera.Place moved from Lovable to Cloudflare Pages. Change to https://prospera.place when its
+// domain moves to the new site.
+const PLACE_API = 'https://prospera-place.pages.dev';
+const FIELDS = 'id,name,short_description,location,event_date,event_time,event_host,website,cta_link,is_recurring,recurring_pattern,tags';
 
 function formatWhen(e: PlaceEvent): string {
   if (e.event_date) {
@@ -72,11 +73,11 @@ export function BitcoinEventsBox() {
 
   useEffect(() => {
     const today = new Date().toISOString().slice(0, 10);
-    const filter =
-      'or=(name.ilike.*bitcoin*,short_description.ilike.*bitcoin*,long_description.ilike.*bitcoin*,tags.cs.{bitcoin},event_host.ilike.*bitcoin*)';
-    const url = `${SUPABASE_URL}/rest/v1/listings?category=eq.events&status=eq.approved&${filter}&or=(event_date.gte.${today},event_date.is.null)&order=event_date.asc.nullslast&limit=20`;
+    // Same filters as the old PostgREST query: events, approved, "bitcoin" in name, descriptions or host or the
+    // exact tag "bitcoin" (q), dated today or later or undated (from), nearest date first with undated last, 20 rows.
+    const url = `${PLACE_API}/api/listings?category=events&q=bitcoin&from=${today}&order=event_date.asc&limit=20&fields=${FIELDS}`;
 
-    fetch(url, { headers: { apikey: ANON_KEY, Authorization: `Bearer ${ANON_KEY}` } })
+    fetch(url)
       .then((r) => r.json())
       .then((data: PlaceEvent[]) => {
         if (!Array.isArray(data)) return setEvent(null);
